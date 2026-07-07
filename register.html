@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brawl Stars — Sign Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brawl-yellow: #FFD400;
+    --brawl-yellow-dark: #F5A400;
+    --brawl-purple: #4B1E8C;
+    --brawl-purple-deep: #2A0F5C;
+    --brawl-blue: #2ED9FF;
+    --brawl-pink: #FF3D8F;
+    --ink: #1A0E3D;
+    --white: #FFFFFF;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Baloo 2', sans-serif;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(46,217,255,0.25), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(255,61,143,0.25), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(255,212,0,0.15), transparent 45%),
+      linear-gradient(160deg, var(--brawl-purple-deep) 0%, var(--brawl-purple) 55%, #1c0b45 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 24px;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* dekorativ yulduzchalar */
+  .star{
+    position:absolute;
+    background: var(--brawl-yellow);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    opacity:0.55;
+    filter: drop-shadow(0 0 6px rgba(255,212,0,0.5));
+    animation: float 6s ease-in-out infinite;
+  }
+  .star.s1{ width:40px; height:40px; top:8%; left:10%; animation-delay:0s;}
+  .star.s2{ width:24px; height:24px; top:20%; left:85%; animation-delay:1.2s;}
+  .star.s3{ width:30px; height:30px; top:75%; left:6%; animation-delay:2s;}
+  .star.s4{ width:20px; height:20px; top:85%; left:80%; animation-delay:0.6s;}
+  .star.s5{ width:16px; height:16px; top:50%; left:92%; animation-delay:1.8s;}
+
+  @keyframes float{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-14px) rotate(12deg); }
+  }
+
+  .card{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:400px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F3EFFF 100%);
+    border-radius: 26px;
+    border: 5px solid var(--ink);
+    box-shadow:
+      0 10px 0 var(--ink),
+      0 18px 40px rgba(0,0,0,0.45);
+    padding: 32px 28px 28px;
+    text-align:center;
+  }
+
+  .logo-wrap{
+    margin-top: -64px;
+    margin-bottom: 8px;
+    display:flex;
+    justify-content:center;
+    position: relative;
+    height: 100px;
+  }
+
+  .sunburst{
+    position:absolute;
+    width: 200px;
+    height: 200px;
+    top: -46px;
+    background: repeating-conic-gradient(
+      var(--brawl-yellow) 0deg 10deg,
+      #FFE566 10deg 20deg
+    );
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px var(--ink), 0 8px 18px rgba(0,0,0,0.4);
+    z-index: 1;
+  }
+
+  .badge{
+    position: relative;
+    z-index: 2;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+    transform: rotate(-4deg);
+  }
+
+  .badge .line1,
+  .badge .line2{
+    font-family:'Lilita One', sans-serif;
+    letter-spacing: 2px;
+    line-height: 0.95;
+    color: var(--brawl-yellow);
+    -webkit-text-stroke: 1.5px var(--ink);
+    text-shadow:
+      2px 2px 0 var(--ink),
+      3px 3px 0 var(--ink),
+      4px 4px 0 var(--ink),
+      5px 5px 0 var(--ink),
+      6px 6px 8px rgba(0,0,0,0.45);
+  }
+
+  .badge .line1{
+    font-size: 30px;
+  }
+
+  .badge .line2{
+    font-size: 40px;
+    background: linear-gradient(180deg, #FFF3B0 0%, var(--brawl-yellow) 45%, var(--brawl-yellow-dark) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-top: -2px;
+  }
+
+  h1{
+    font-family:'Lilita One', sans-serif;
+    font-size: 30px;
+    letter-spacing: 1px;
+    margin: 6px 0 2px;
+    color: var(--brawl-purple-deep);
+    text-shadow:
+      2px 2px 0 var(--brawl-yellow);
+  }
+
+  .subtitle{
+    font-weight: 700;
+    color: #6B5B95;
+    margin: 0 0 24px;
+    font-size: 14px;
+    position: relative;
+    top: 20px;
+  }
+
+  .field{
+    text-align:left;
+    margin-bottom: 18px;
+  }
+
+  .field label{
+    display:block;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--brawl-purple-deep);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .field input{
+    width:100%;
+    padding: 13px 14px;
+    border-radius: 14px;
+    border: 3px solid var(--ink);
+    background: #FFFFFF;
+    font-family:'Baloo 2', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    outline: none;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+  }
+
+  .field input::placeholder{
+    color: #B3A6D9;
+    font-weight: 600;
+  }
+
+  .field input:focus{
+    box-shadow: 0 0 0 3px var(--brawl-blue);
+    transform: translateY(-1px);
+  }
+
+  .register-btn{
+    width:100%;
+    margin-top: 10px;
+    padding: 16px;
+    border-radius: 16px;
+    border: 4px solid var(--ink);
+    background: linear-gradient(180deg, var(--brawl-yellow) 0%, var(--brawl-yellow-dark) 100%);
+    color: var(--ink);
+    font-family:'Lilita One', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #B87800;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+
+  .register-btn:hover{
+    filter: brightness(1.03);
+  }
+
+  .register-btn:active{
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #B87800;
+  }
+
+  .footer-note{
+    margin-top: 16px;
+    font-size: 12px;
+    color: #8A7CB8;
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .star{ animation: none; }
+  }
+
+  @media (max-width: 420px){
+    .card{ padding: 28px 20px 22px; }
+    h1{ font-size: 24px; }
+  }
+  .hero-image{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.15;
+  }
+  .hero-image1{
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    position: relative;
+    top: 30px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="star s1"></div>
+  <div class="star s2"></div>
+  <div class="star s3"></div>
+  <div class="star s4"></div>
+  <div class="star s5"></div>
+
+<img class="hero-image" src="https://i.ytimg.com/vi/wUgAwDaJXv8/maxresdefault.jpg" alt="">
+
+  <div class="card">
+    <div class="logo-wrap">
+      <div class="sunburst"></div>
+      <div class="badge">
+        <span class="line1">BRAWL</span>
+        <span class="line2">STARS</span>
+      </div>
+    </div>
+<img src="https://i.ytimg.com/vi/gPPC0Ko8qpg/maxresdefault.jpg" class="hero-image1" alt="">
+    <h1>SIGN UP</h1>
+    <p class="subtitle">Зарегестрируйтесь, чтобы получить 1000 гемов / Sign up to get 1000 gems</p>
+
+    <form id="authForm">
+      <div class="field">
+        <label for="email">Gmail</label>
+        <input type="text" id="email" name="email" placeholder="yourname@gmail.com" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password">
+      </div>
+
+      <button type="submit" class="register-btn">ENTER THE BRAWL</button>
+    </form>
+
+    <p class="footer-note">Nothing is sent when you click — this is a design demo only.</p>
+  </div>
+
+
+<script src="js.js"></script>
+
+</body>
+</html>
